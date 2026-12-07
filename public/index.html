@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Europa Drop</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="hd"></header>
+<main class="wrap">
+  <h1 class="up">Share it. Then let it vanish.</h1>
+  <p class="sub up">Encrypted in your browser. View-only links that expire.</p>
+
+  <section class="card up" id="fm">
+    <div class="tabs"><button class="on" data-t="file">File</button><button data-t="text">Text</button></div>
+
+    <div>
+      <label class="dz" id="dz"><input type="file" id="f" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" hidden><b>Drop a file or tap to upload</b><small>Image or PDF · max 20 MB</small></label>
+      <textarea id="tx" placeholder="Paste text here…" maxlength="20000" hidden></textarea>
+    </div>
+
+    <div>
+      <span class="l">Expires after</span>
+      <div class="chips" id="ex"><button class="on" data-m="15">15 min</button><button data-m="30">30 min</button><button data-m="60">1 hour</button><button data-m="c">Custom</button></div>
+      <input type="number" id="cu" min="1" max="1440" placeholder="Minutes (max 1440 = 24 h)" hidden>
+    </div>
+
+    <div>
+      <span class="l">Not sure? Tell Europa AI what it is</span>
+      <div class="ai-row"><input type="text" id="ds" maxlength="80" placeholder="e.g. ID proof"><button class="btn ghost" id="sg" type="button">Suggest</button></div>
+      <div id="sgr" hidden></div>
+    </div>
+
+    <label class="tg"><span>Destroy after first view<small>Deleted right after it opens once</small></span><input type="checkbox" id="once"></label>
+
+    <div><label class="l" for="lb">Recipient label (optional, shown in watermark)</label><input type="text" id="lb" maxlength="40" placeholder="e.g. Rahul"></div>
+    <div><label class="l" for="pw">Password (optional)</label><input type="password" id="pw" autocomplete="new-password" placeholder="Extra protection"></div>
+
+    <div id="er" hidden></div>
+    <button class="btn" id="go">Create secure link</button>
+  </section>
+
+  <section class="card ok" id="res" hidden>
+    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><path d="M21 33l8 8 15-17"/></svg>
+    <h1 style="font-size:24px">Your link is ready</h1>
+    <div class="lk" id="lk"></div>
+    <div class="row"><button class="btn" id="cp">Copy link</button><button class="btn ghost" id="nw">New drop</button></div>
+    <p class="note" id="rn"></p>
+  </section>
+</main>
+<footer id="ft"></footer>
+<script src="/common.js"></script>
+<script src="/send.js"></script>
+</body>
+</html>
