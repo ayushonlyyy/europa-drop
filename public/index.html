@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("t")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<title>Europa Drop</title>
+</head>
+<body>
+<div id="sp"><div class="gw"></div><img class="lgd" src="/logo.png" alt="Europa Drop"><img class="lgl" src="/logo-light.png" alt=""><i></i></div>
+<script>try{sessionStorage.getItem("sp")&&document.getElementById("sp").remove()}catch(e){}</script>
+<header id="hd"></header>
+<main class="wrap">
+  <div class="stp"><span>Step <b id="sn">1</b> of 3</span><span class="mu">End-to-end encrypted</span></div>
+  <div class="pg"><i id="pb"></i></div>
+
+  <!-- 1: add file -->
+  <section class="card step on" id="s1">
+    <div><h1>Add your file</h1><p class="sub">Image or PDF up to 20 MB, or paste text.</p></div>
+    <div class="tabs"><button class="on" data-t="file">File</button><button data-t="text">Text</button></div>
+    <div id="fb">
+      <label class="dz" id="dz"><input type="file" id="f" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" hidden>
+        <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><b>Drop a file or tap to choose</b><small>PNG, JPG, WebP, GIF or PDF · max 20 MB</small></label>
+      <div class="pv" id="pv" hidden><div class="tb" id="tb"></div><div><b id="nm"></b><small id="sz"></small></div><button class="x" id="rm" aria-label="Remove file">✕</button></div>
+    </div>
+    <textarea id="tx" placeholder="Paste your text here…" maxlength="20000" hidden></textarea>
+    <div class="er" id="e1" hidden></div>
+    <button class="btn" id="n1">Continue</button>
+  </section>
+
+  <!-- 2: settings -->
+  <section class="card step" id="s2">
+    <div><h1>Set the rules</h1><p class="sub">Choose how long the link stays alive.</p></div>
+    <div>
+      <span class="l">Expires after</span>
+      <div class="chips" id="ex"><button class="on" data-m="15">15 min</button><button data-m="30">30 min</button><button data-m="60">1 hr</button></div>
+      <div class="sl"><span class="mu">Custom</span><b id="sv">15 min</b></div>
+      <input type="range" id="sl" min="5" max="1440" step="5" value="15" aria-label="Custom expiry">
+    </div>
+    <div>
+      <span class="l">Not sure? Tell Europa AI what it is</span>
+      <div class="ai-row"><input type="text" id="ds" maxlength="80" placeholder="e.g. ID proof"><button class="btn ghost" id="sg" type="button">Suggest</button></div>
+      <div id="sgr" hidden></div>
+    </div>
+    <label class="tg"><span>Destroy after first view<small>Deleted right after it is opened once</small></span><input type="checkbox" id="once"></label>
+    <div><label class="l" for="lb">Recipient label (optional, shown in watermark)</label><input type="text" id="lb" maxlength="40" placeholder="e.g. Rahul"></div>
+    <div><label class="l" for="pw">Password (optional)</label>
+      <div class="pwr"><input type="password" id="pw" autocomplete="new-password" placeholder="Extra protection"><button type="button" id="eye" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+    <div class="er" id="e2" hidden></div>
+    <div class="row"><button class="btn ghost" id="b2">Back</button><button class="btn" id="go" style="flex:2">Create secure link</button></div>
+    <div class="ov" id="up" hidden>
+      <div style="position:relative"><svg class="ring spin" id="rg" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="rf" cx="50" cy="50" r="42"/></svg><span class="pc" id="pc"></span></div>
+      <b id="ut">Encrypting…</b><span class="note">Your file is encrypted on this device first.</span>
+    </div>
+  </section>
+
+  <!-- 3: link ready -->
+  <section class="card step ok" id="s3">
+    <svg class="tk" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><path d="M21 33l8 8 15-17"/></svg>
+    <h1>Your link is ready</h1>
+    <p class="exp" id="xp"></p>
+    <div class="lk" id="lk"></div>
+    <button class="btn" id="cp">Copy link</button>
+    <a class="btn wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 2.5a9.5 9.5 0 00-8.2 14.3L2.5 21.5l4.9-1.3A9.5 9.5 0 1012 2.5z"/><path d="M8.5 8.5c.3 2.6 2.9 5.6 6.2 6.6l1.3-1.5-2-1-.9.8c-.9-.4-1.8-1.300-2.200-2.200l.8-.9-1-2z"/></svg>Share on WhatsApp</a>
+    <button class="btn ghost" id="rc">Download Receipt</button>
+    <div id="qw" class="ok" style="gap:8px"><div id="qr"></div><span class="note">Scan to open on another device</span></div>
+    <p class="note" id="rn"></p>
+    <button class="btn ghost" id="nw">New drop</button>
+  </section>
+  <p class="note"><a href="/verify">Verify a receipt</a></p>
+</main>
+<footer id="ft"></footer>
+<script src="/common.js"></script>
+<script src="/send.js"></script>
+</body>
+</html>
