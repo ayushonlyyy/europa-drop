@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("t")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<meta name="robots" content="noindex,nofollow">
+<title>Europa Drop</title>
+</head>
+<body>
+<div id="sp"><div class="gw"></div><img class="lgd" src="/logo.png" alt="Europa Drop"><img class="lgl" src="/logo-light.png" alt=""><i></i></div>
+<script>try{sessionStorage.getItem("sp")&&document.getElementById("sp").remove()}catch(e){}</script>
+<header id="hd"></header>
+
+<div class="skw" id="sk"><div class="skl"></div><div class="skl"></div></div>
+
+<section class="gate glass" id="gate" hidden>
+  <svg class="big" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+  <h2>A file was shared with you</h2>
+  <p class="mu" id="gn"></p>
+  <button class="btn" id="open">Open file</button>
+  <p class="note">The file loads only after you tap this button.</p>
+</section>
+
+<section class="pwb glass" id="pwb" hidden>
+  <h2>Password required</h2>
+  <p class="mu">Enter the password the sender gave you.</p>
+  <form id="pf"><input type="password" id="pwi" placeholder="Password" autocomplete="off"><button class="btn">Unlock</button></form>
+</section>
+
+<section class="gone glass" id="gone" hidden>
+  <svg id="gi" viewBox="0 0 24 24"></svg>
+  <h2 id="gt"></h2>
+  <p class="mu" id="gp"></p>
+  <button class="btn" id="gb" hidden></button>
+  <a class="btn ghost" href="/" id="gh">Create your own drop</a>
+</section>
+
+<div id="app" hidden>
+  <div class="cd" id="cd"><div class="rw"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" id="rg" cx="32" cy="32" r="28"/></svg><b id="tm">--:--</b></div><span>left to view</span></div>
+  <main class="vw"><div id="cv"></div></main>
+  <p class="note" style="padding:0 16px 10px">Screenshots cannot be fully prevented on the web.</p>
+</div>
+<div id="wm" hidden><div></div></div>
+
+<footer id="ft"></footer>
+<script src="/common.js"></script>
+<script src="/view.js"></script>
+</body>
+</html>
