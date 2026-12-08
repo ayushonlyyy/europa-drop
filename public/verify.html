@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("t")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<title>Verify receipt · Europa Drop</title>
+</head>
+<body>
+<div id="sp"><div class="gw"></div><img class="lgd" src="/logo.png" alt="Europa Drop"><img class="lgl" src="/logo-light.png" alt=""><i></i></div>
+<script>try{sessionStorage.getItem("sp")&&document.getElementById("sp").remove()}catch(e){}</script>
+<header id="hd"></header>
+<main class="wrap">
+  <section class="card">
+    <div><h1>Verify a receipt</h1><p class="sub">Check that a file is exactly the one that was shared.</p></div>
+    <div>
+      <label class="dz" id="dz"><input type="file" id="f" hidden>
+        <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><b>Choose the file</b><small>It stays on your device. Only its fingerprint is checked.</small></label>
+      <div class="pv" id="pv" hidden><div class="tb">FILE</div><div><b id="nm"></b><small id="sz"></small></div><button class="x" id="rm" aria-label="Remove file">✕</button></div>
+    </div>
+    <div><label class="l" for="rcode">Receipt Code</label><textarea id="rcode" style="min-height:110px" placeholder="Paste the Receipt Code, or scan the QR from the receipt"></textarea></div>
+    <div class="er" id="er" hidden></div>
+    <button class="btn" id="vb">Verify</button>
+    <div id="rs" hidden></div>
+    <p class="note">A receipt proves which file was shared and when. It does not prove it was opened.</p>
+  </section>
+</main>
+<footer id="ft"></footer>
+<script src="/common.js"></script>
+<script src="/verify.js"></script>
+</body>
+</html>
