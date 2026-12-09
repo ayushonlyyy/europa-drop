@@ -1,0 +1,17 @@
+name = "drop"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/v/*"]
+
+[[kv_namespaces]]
+binding = "DROPS"
+id = "c747536cf924406daabe9830b142cc0e"
+
+# Secret (not stored here): GROQ_API_KEY
+
+[vars]
+FIREBASE_PROJECT_ID = "europa-drop"
